@@ -203,8 +203,9 @@ static const char* const jg_fs_ghost =
     "  float mist = 0.5 + 0.25 * sin(v_world.y * 55.0 - t * 1.3 + 2.0 * sin(v_world.x * 31.0 + t * 0.7))\n"
     "                   + 0.25 * sin(v_world.z * 47.0 + t * 1.1);\n"
     "  float top = 0.5 + 0.5 * n.y;\n"
-    "  vec3 c = u_params[0].rgb * (0.50 + 0.22 * top + 0.12 * mist + rim);\n"
-    "  float a = (0.66 + 0.05 * mist + 0.08 * top) + 0.30 * rim;\n"
+    "  float lit = clamp(dot(n, normalize(v * 0.6 + vec3(-0.45, 0.75, 0.1))), 0.0, 1.0);\n"
+    "  vec3 c = u_params[0].rgb * (0.34 + 0.56 * lit * lit + 0.12 * top + 0.12 * mist + 0.75 * rim);\n"
+    "  float a = (0.64 + 0.05 * mist + 0.06 * top) + 0.28 * rim;\n"
     "  o_color = vec4(c, clamp(a, 0.0, 0.95) * u_params[0].a * fade * fade);\n"
     "}\n";
 

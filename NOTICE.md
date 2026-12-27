@@ -22,3 +22,7 @@ If you own rights in any of this and want it removed, open an issue.
 Rust crates listed in `core/Cargo.toml` and `converter/Cargo.toml` (among them glam, rapier, lewton, symphonia,
 miniz_oxide, gltf, regex), and the Khronos OpenXR loader (Apache 2.0), which ends up inside the APK. Each keeps its
 own licence.
+
+## Hand model
+
+The hand shape in `core/src/game/vr_hand_model.rs` comes from a third-party low-poly hand model (`hand_Lowpoly.blend`) whose author and license are not yet recorded here. It is not this project's work and is not covered by the MIT license. If it is yours, open an issue to have it credited or removed.

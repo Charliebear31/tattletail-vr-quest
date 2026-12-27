@@ -54,6 +54,7 @@ pub fn todo_log(name: &'static str) {
 
 pub mod vr_player;
 pub mod vr_hand_mesh;
+mod vr_hand_model;
 pub mod compat_testwarp;
 pub mod compat_physcheck;
 pub mod registry;
