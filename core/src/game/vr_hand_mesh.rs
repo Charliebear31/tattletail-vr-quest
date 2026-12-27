@@ -48,10 +48,10 @@ fn line(p: [Vec3; STEPS]) -> Line {
 /// Knuckle, length, radius at the knuckle, sideways fan (rest pose, open hand).
 struct Finger { at: Vec3, len: f32, r: f32, fan: f32, splay: f32 }
 const FINGERS: [Finger; 4] = [
-    Finger { at: Vec3::new(0.0230, 0.0300, 0.026), len: 0.068, r: 0.0103, fan: 0.17, splay: 0.07 },
-    Finger { at: Vec3::new(0.0250, 0.0105, 0.031), len: 0.075, r: 0.0106, fan: 0.04, splay: 0.015 },
-    Finger { at: Vec3::new(0.0235, -0.0088, 0.027), len: 0.070, r: 0.0101, fan: -0.09, splay: -0.035 },
-    Finger { at: Vec3::new(0.0200, -0.0268, 0.018), len: 0.056, r: 0.0090, fan: -0.23, splay: -0.10 },
+    Finger { at: Vec3::new(0.0230, 0.0300, 0.026), len: 0.068, r: 0.0092, fan: 0.17, splay: 0.07 },
+    Finger { at: Vec3::new(0.0250, 0.0105, 0.031), len: 0.075, r: 0.0095, fan: 0.04, splay: 0.015 },
+    Finger { at: Vec3::new(0.0235, -0.0088, 0.027), len: 0.070, r: 0.0079, fan: -0.09, splay: -0.035 },
+    Finger { at: Vec3::new(0.0200, -0.0268, 0.018), len: 0.056, r: 0.0079, fan: -0.23, splay: -0.10 },
 ];
 /// The line starts this far behind the knuckle, inside the palm.
 const LEAD: f32 = 0.012;
@@ -75,12 +75,12 @@ fn finger_line(f: &Finger, curl: f32, splay: f32) -> Line {
     line(pts)
 }
 
-const THUMB_R: [f32; 6] = [0.0146, 0.0158, 0.0128, 0.0106, 0.0098, 0.0084];
+const THUMB_R: [f32; 6] = [0.0138, 0.0146, 0.0112, 0.0100, 0.0088, 0.0076];
 const fn k(x: f32, y: f32, z: f32) -> Vec3 { Vec3::new(x, y, z) }
 /// Joints of the thumb: spread (rest pose), open, closed over the fingers.
 const THUMB: [[Vec3; 6]; 3] = [
     [k(0.018, 0.010, -0.062), k(0.012, 0.023, -0.046), k(0.000, 0.040, -0.030), k(-0.010, 0.055, -0.014), k(-0.017, 0.066, 0.000), k(-0.023, 0.074, 0.013)],
-    [k(0.018, 0.010, -0.062), k(0.012, 0.022, -0.046), k(0.006, 0.029, -0.027), k(0.000, 0.033, -0.011), k(-0.005, 0.034, 0.002), k(-0.009, 0.034, 0.012)],
+    [k(0.018, 0.008, -0.062), k(0.017, 0.022, -0.047), k(0.015, 0.035, -0.031), k(0.013, 0.042, -0.015), k(0.010, 0.046, -0.001), k(0.007, 0.048, 0.012)],
     [k(0.018, 0.010, -0.062), k(0.011, 0.022, -0.046), k(0.000, 0.034, -0.027), k(-0.012, 0.040, -0.009), k(-0.026, 0.036, 0.003), k(-0.036, 0.026, 0.010)],
 ];
 
@@ -136,7 +136,7 @@ fn radius(c: usize, t: f32) -> f32 {
     let f = &FINGERS[c];
     let s = t * (f.len + LEAD) - LEAD;
     let bump = |at: f32, w: f32, h: f32| h * (-((s - at) / w).powi(2)).exp();
-    f.r * (1.0 - 0.20 * (s / f.len).max(0.0) + bump(0.46 * f.len, 0.006, 0.06) + bump(0.75 * f.len, 0.005, 0.04) + bump(0.92 * f.len, 0.008, 0.05))
+    f.r * (1.0 - 0.20 * (s / f.len).max(0.0) + bump(0.0, 0.006, 0.10) + bump(0.46 * f.len, 0.0045, 0.14) + bump(0.75 * f.len, 0.004, 0.10) + bump(0.93 * f.len, 0.007, 0.05))
 }
 
 /// Nearest place on a line: (distance to the centre line, position 0..STEPS-1).
@@ -172,13 +172,13 @@ fn field(l: &[Line; CURVES], p: Vec3) -> f32 {
     let mut d = 1.0f32;
     // The back of the hand: a bone to each knuckle, slightly arched.
     for f in &FINGERS {
-        let wrist = k(0.0215, f.at.y * 0.36, -0.068);
-        d = smin(d, bone(p, wrist, f.at - Vec3::Z * 0.004, 0.0142, f.r * 1.16), 0.012);
+        let wrist = k(0.0205, f.at.y * 0.24, -0.066);
+        d = smin(d, bone(p, wrist, f.at - Vec3::Z * 0.004, 0.0122, f.r * 1.12), 0.008);
     }
     // The heel of the palm below the little finger.
     d = smin(d, bone(p, k(0.0125, -0.0185, -0.050), k(0.0125, -0.0255, -0.008), 0.0130, 0.0098), 0.014);
     // The web between the thumb and the first finger.
-    d = smin(d, bone(p, k(0.015, 0.022, -0.040), k(0.015, 0.031, -0.002), 0.0115, 0.0085), 0.012);
+    d = smin(d, bone(p, k(0.018, 0.022, -0.042), k(0.022, 0.033, -0.006), 0.0125, 0.0105), 0.014);
     let palm = d;
     if p.z > -0.01 {
         let mut fingers = f32::MAX;
@@ -186,7 +186,7 @@ fn field(l: &[Line; CURVES], p: Vec3) -> f32 {
             let (e, t) = nearest(&l[c], p);
             fingers = fingers.min(e - radius(c, t / (STEPS - 1) as f32));
         }
-        d = smin(d, fingers, 0.008);
+        d = smin(d, fingers, 0.005);
     }
     let (e, t) = nearest(&l[4], p);
     d.min(smin(palm, e - radius(4, t / (STEPS - 1) as f32), 0.016))
@@ -279,7 +279,7 @@ impl HandSkin {
             Bind { p, w: w.map(|x| x / sum), at }
         }).collect();
         // The wrist dissolves.
-        let color = pts.iter().map(|p| Vec4::new(1.0, 1.0, 1.0, smoothstep(WRIST_END + 0.010, -0.038, p.z))).collect();
+        let color = pts.iter().map(|p| Vec4::new(1.0, 1.0, 1.0, smoothstep(WRIST_END - 0.024, WRIST_END + 0.012, p.z))).collect();
         HandSkin { bind, rest, tris, color }
     }
 
@@ -302,16 +302,57 @@ impl HandSkin {
             p /= sum;
             m.vertices.push(Vec3::new(p.x * side, p.y, p.z));
         }
+        web_points(&to, side, &mut m.vertices);
         if m.submeshes[0].is_empty() {
             m.uv = vec![[0.0, 0.0]; self.bind.len()];
             m.colors = self.color.clone();
             m.submeshes[0] = self.tris.clone();
+            web_tris(self.bind.len() as u32, &mut m.submeshes[0]);
+            m.uv.resize(m.vertices.len(), [0.0, 0.0]);
+            m.colors.resize(m.vertices.len(), Vec4::ONE);
             if side < 0.0 { for t in m.submeshes[0].chunks_exact_mut(3) { t.swap(1, 2); } }
         }
         finish(m);
     }
 }
 
+// ------------------------------------------------------------------ the webbing
+
+/// The skin between the thumb and the first finger: a thick sheet from most of the thumb to the first
+/// finger's first joint. It is laid on the posed centre lines, so there is never air between the two.
+const WEB: usize = 9;
+const WEB_HALF: f32 = 0.0085;
+
+fn web_points(to: &[Line; CURVES], side: f32, out: &mut Vec<Vec3>) {
+    let on = |l: &Line, s: f32| {
+        let i = (s as usize).min(STEPS - 2);
+        l.p[i].lerp(l.p[i + 1], s - i as f32)
+    };
+    let pair = |i: usize| {
+        let f = i as f32 / (WEB - 1) as f32;
+        (on(&to[0], 8.5 * f), on(&to[4], 17.0 * f))
+    };
+    let mut put = |p: Vec3, dx: f32| out.push(Vec3::new((p.x + dx) * side, p.y, p.z));
+    // The two faces, then the free edge with points of its own.
+    for dx in [WEB_HALF, -WEB_HALF] {
+        for i in 0..WEB { let (a, b) = pair(i); put(a, dx); put(b, dx); }
+    }
+    let (a, b) = pair(WEB - 1);
+    for p in [a, b] { put(p, WEB_HALF); put(p, -WEB_HALF); }
+}
+
+fn web_tris(first: u32, out: &mut Vec<u32>) {
+    let n = WEB as u32;
+    for i in 0..n - 1 {
+        // (first finger, thumb) at this step and the next, on the +x face and then the -x face.
+        let (a, t) = (first + 2 * i, first + 2 * i + 1);
+        out.extend_from_slice(&[a, t, a + 2, t, t + 2, a + 2]);
+        let (a, t) = (a + 2 * n, t + 2 * n);
+        out.extend_from_slice(&[a, a + 2, t, t, a + 2, t + 2]);
+    }
+    let e = first + 4 * n;
+    out.extend_from_slice(&[e, e + 2, e + 3, e, e + 3, e + 1]);
+}
 /// The pointing dot.
 pub fn dot() -> Gc<Mesh> {
     let mut m = empty_mesh();

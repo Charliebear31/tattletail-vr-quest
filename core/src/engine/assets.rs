@@ -1028,6 +1028,29 @@ pub fn default_texture(kind: &str) -> Option<Gc<Texture>> {
     Some(t)
 }
 
+/// Solid hair with a spiky end: each column is opaque from the root (v = 0) up to its spike's end; only the outer part shows past the body.
+fn spiky_hair() -> Gc<Texture> {
+    thread_local! { static T: RefCell<Option<Gc<Texture>>> = RefCell::new(None); }
+    if let Some(t) = T.with(|t| t.borrow().clone()) { return t; }
+    const N: usize = 256;
+    let mut px = vec![255u8; N * N * 4];
+    for x in 0..N {
+        // Spikes of uneven height, about a dozen across the part of the picture the cards use.
+        let s = x as f32 / 22.0;
+        let tri = 1.0 - (s.fract() * 2.0 - 1.0).abs();
+        let top = 0.74 + tri * (0.16 + 0.10 * ((s.floor() * 2.4).sin() * 0.5 + 0.5));
+        for y in 0..N {
+            let v = y as f32 / (N - 1) as f32;
+            let shade = (190.0 + 65.0 * v) as u8;
+            let at = (y * N + x) * 4;
+            px[at..at + 4].copy_from_slice(&[shade, shade, shade, if v <= top { 255 } else { 0 }]);
+        }
+    }
+    let t = Texture::from_rgba("tattletail-hair", N as u32, N as u32, &px, false, true);
+    T.with(|c| *c.borrow_mut() = Some(t.clone()));
+    t
+}
+
 /// A material asset as Unity loads it, through shader_table (wip/shaders/PIECE.md recipe): the shader's
 /// Properties defaults and pass state, then every saved Color/Float, texture (+ `<name>_ST`) and keyword;
 /// _SrcBlend/_DstBlend, _ZWrite and _Cull where the shader takes them; m_CustomRenderQueue.
@@ -1049,9 +1072,6 @@ pub fn material_from_props(name: &str, p: &MaterialProps) -> Option<Material> {
         }
     }
     for kw in &p.keywords { m.set_keyword(kw, true); }
-    // PORT: Tattletail's hair cards fade to clear over their visible half; at the game's cut-off only specks
-    // are left in the headset (tail and both tufts), so keep more of each strand.
-    if name.starts_with("tattletailHair") { m.set_float("_Cutoff", 0.004); }
     let has = |n: &str| def.slots.iter().any(|(s, _)| *s == n);
     let fl = |n: &str| p.floats.iter().find(|(k, _)| k == n).map(|(_, v)| *v);
     if has("_SrcBlend") && has("_DstBlend") {
@@ -1060,14 +1080,13 @@ pub fn material_from_props(name: &str, p: &MaterialProps) -> Option<Material> {
     }
     if has("_Cull") { if let Some(c) = fl("_Cull") { m.cull = c as u32; } }
     if p.render_queue >= 0 { m.render_queue = p.render_queue; }
-    // PORT: in the headset the hard cut turns the strands into flat jagged patches: they are blended instead.
+    // PORT: the game's strand picture reads as see-through stripes in the headset. The toy's tuft and tail are
+    // cones, drawn from both sides with solid hair that ends in spikes.
     if name.starts_with("tattletailHair") {
-        m.set_keyword("_ALPHATEST_ON", false);
-        m.set_keyword("_ALPHABLEND_ON", true);
-        m.blend = super::shader_table::blend_from_factors(5, 10);
-        m.depth_write = false;
-        m.render_queue = 3000;
-        if let Some((_, c)) = p.colors.iter().find(|(k, _)| k == "_Color") { m.set_vector("_Color", Vec4::new(c.x * 0.75, c.y * 0.55, c.z * 0.75, 18.0)); }
+        m.set_texture("_MainTex", Some(spiky_hair()));
+        m.set_float("_Cutoff", 0.5);
+        m.cull = 0;
+        if let Some((_, c)) = p.colors.iter().find(|(k, _)| k == "_Color") { m.set_vector("_Color", Vec4::new(c.x * 0.60, c.y * 0.38, c.z * 0.62, 1.0)); }
     }
     Some(m)
 }
