@@ -1,0 +1,12 @@
+**/target/
+run/
+gen/
+dist/
+build-*/
+work/
+art/
+buildtools/
+*.pak
+*.jgf
+*.apk
+*.keystore

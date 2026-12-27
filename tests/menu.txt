@@ -1,0 +1,10 @@
+210 press down
+214 release down
+270 press a
+274 release a
+700 press a
+704 release a
+1500 press a
+1504 release a
+1850 shot
+1880 quit
