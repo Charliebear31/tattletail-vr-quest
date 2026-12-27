@@ -16,11 +16,11 @@ const RIGHT: usize = 1;
 const LEFT: usize = 0;
 /// Where the held items sit in the hand (metres, hand space).
 /// The barrel crosses the palm at an angle: the hand tilts down at the wrist, the forearm stays behind it.
-const TORCH_OFFSET: Vec3 = Vec3::new(-0.027, -0.028, 0.10);
+const TORCH_OFFSET: Vec3 = Vec3::new(-0.033, -0.034, 0.10);
 const TORCH_TILT: f32 = 0.70;
-const WRIST: Vec3 = Vec3::new(0.021, 0.0, -0.09);
+const WRIST: Vec3 = Vec3::new(0.026, 0.0, -0.10);
 const TORCH_LIFT: Vec3 = Vec3::new(0.0, 0.027, 0.0);
-const TOY_OFFSET: Vec3 = Vec3::new(0.0, 0.045, 0.02);
+const TOY_OFFSET: Vec3 = Vec3::new(0.0, 0.055, 0.02);
 /// Tattletail a little bigger than the flat game has him.
 const TOY_SCALE: f32 = 1.15;
 
@@ -413,7 +413,7 @@ pub fn draw_hands() {
             let mut m = Mat4::from_rotation_translation(rot, pos);
             let want = if i == RIGHT && torch {
                 m = m * Mat4::from_translation(TORCH_LIFT) * Mat4::from_translation(WRIST) * Mat4::from_rotation_x(TORCH_TILT) * Mat4::from_translation(-WRIST);
-                [0.47, 0.52, 0.60]
+                [0.55, 0.62, 0.65]
             } else if i == LEFT && toy {
                 // The palm turned up under the toy's feet.
                 m = m * Mat4::from_rotation_z(std::f32::consts::FRAC_PI_2);

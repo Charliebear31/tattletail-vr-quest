@@ -49,6 +49,8 @@ fn line(p: [Vec3; STEPS]) -> Line {
 const LEAD: f32 = 0.012;
 /// The model's fingers are long; posed ones are this much of them.
 const FINGER_SCALE: f32 = 0.80;
+/// The finished hand, about the grip.
+const SIZE: f32 = 1.22;
 /// The knuckle sits this far inside the palm from where the model's digit separates.
 const SUNK: f32 = 0.008;
 
@@ -237,7 +239,7 @@ impl HandSkin {
                 let go = |i: usize| to[c].p[i] + turn[c][i] * (b.p - self.rest[c].p[i]);
                 p += go(i).lerp(go(i + 1), t) * b.w[c];
             }
-            m.vertices.push(Vec3::new(p.x * side, p.y, p.z));
+            m.vertices.push(Vec3::new(p.x * side, p.y, p.z) * SIZE);
         }
         if m.submeshes[0].is_empty() {
             m.uv = vec![[0.0, 0.0]; self.bind.len()];
