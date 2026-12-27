@@ -4,8 +4,20 @@
 
 A standalone VR port of **Tattletail** for Quest 2, Quest 3 and Quest 3S, built with a lot of AI help.
 
-**You need your own copy of Tattletail on PC.** This repository holds no game files: no models, textures, sounds or
-levels, and there is no APK to download. You convert your own copy and build the APK yourself.
+**You need your own copy of Tattletail on PC.** Nothing here holds the game's models, textures, sounds or levels.
+The APK runs the game; you convert your own copy into the files it loads.
+
+## Play it
+
+Download the zip from [Releases](https://github.com/Charliebear31/tattletail-vr-quest/releases/latest) and unzip it.
+
+1. Drag your Tattletail game folder onto `Convert my game.bat`. It downloads AssetRipper the first time and makes a
+   `Tattletail` folder from your copy.
+2. Install `tattletail-quest.apk` on a headset in developer mode (SideQuest, or `adb install -r tattletail-quest.apk`).
+3. Drag the `Tattletail` folder onto the headset's main storage over USB.
+4. Start it from Unknown Sources and allow "all files access" when it asks.
+
+It is a debug-signed test build, so expect rough edges. The APK cannot read the PC game's files without step 1.
 
 This project is not made by, affiliated with or endorsed by the makers of Tattletail. Tattletail and its artwork
 belong to their owners. If you like the game, buy it.
@@ -23,6 +35,8 @@ belong to their owners. If you like the game, buy it.
 - An error the PC game would log and ignore can stop this port.
 
 ## Building (Windows)
+
+Only needed to convert your game files (steps 1 and 2) or to build the APK yourself.
 
 The scripts look for a `buildtools\` folder in this folder or any folder above it, holding:
 

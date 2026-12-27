@@ -1051,7 +1051,7 @@ pub fn material_from_props(name: &str, p: &MaterialProps) -> Option<Material> {
     for kw in &p.keywords { m.set_keyword(kw, true); }
     // PORT: Tattletail's hair cards fade to clear over their visible half; at the game's cut-off only specks
     // are left in the headset (tail and both tufts), so keep more of each strand.
-    if name.starts_with("tattletailHair") { m.set_float("_Cutoff", 0.012); }
+    if name.starts_with("tattletailHair") { m.set_float("_Cutoff", 0.004); }
     let has = |n: &str| def.slots.iter().any(|(s, _)| *s == n);
     let fl = |n: &str| p.floats.iter().find(|(k, _)| k == n).map(|(_, v)| *v);
     if has("_SrcBlend") && has("_DstBlend") {
@@ -1060,6 +1060,15 @@ pub fn material_from_props(name: &str, p: &MaterialProps) -> Option<Material> {
     }
     if has("_Cull") { if let Some(c) = fl("_Cull") { m.cull = c as u32; } }
     if p.render_queue >= 0 { m.render_queue = p.render_queue; }
+    // PORT: in the headset the hard cut turns the strands into flat jagged patches: they are blended instead.
+    if name.starts_with("tattletailHair") {
+        m.set_keyword("_ALPHATEST_ON", false);
+        m.set_keyword("_ALPHABLEND_ON", true);
+        m.blend = super::shader_table::blend_from_factors(5, 10);
+        m.depth_write = false;
+        m.render_queue = 3000;
+        if let Some((_, c)) = p.colors.iter().find(|(k, _)| k == "_Color") { m.set_vector("_Color", Vec4::new(c.x * 0.75, c.y * 0.55, c.z * 0.75, 18.0)); }
+    }
     Some(m)
 }
 

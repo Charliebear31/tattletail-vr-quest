@@ -204,8 +204,8 @@ static const char* const jg_fs_ghost =
     "                   + 0.25 * sin(v_world.z * 47.0 + t * 1.1);\n"
     "  float top = 0.5 + 0.5 * n.y;\n"
     "  vec3 c = u_params[0].rgb * (0.50 + 0.22 * top + 0.12 * mist + rim);\n"
-    "  float a = (0.34 + 0.05 * mist + 0.08 * top) + 0.45 * rim;\n"
-    "  o_color = vec4(c, clamp(a, 0.0, 0.92) * u_params[0].a * fade * fade);\n"
+    "  float a = (0.66 + 0.05 * mist + 0.08 * top) + 0.30 * rim;\n"
+    "  o_color = vec4(c, clamp(a, 0.0, 0.95) * u_params[0].a * fade * fade);\n"
     "}\n";
 
 #include "shaders_game.h"

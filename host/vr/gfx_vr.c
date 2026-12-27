@@ -280,6 +280,8 @@ static GLuint build_shader(int id, GLenum type, int stereo, int linear) {
         src = replaced(src, "v_color = a_color", "v_color = jg_vl(a_color)");
         src = replaced(src, "in vec3 a_pos;", "in vec3 a_pos;\nvec4 jg_vl(vec4 c) { vec3 s = max(c.rgb, vec3(0.0)); return vec4(mix(s / 12.92, pow((s + 0.055) / 1.055, vec3(2.4)), step(0.04045, s)), c.a); }\n");
     }
+    // A blended material may boost its alpha past 1 (the toy's hair): keep the blend in range.
+    if (type == GL_FRAGMENT_SHADER) src = replaced(src, "outA = alpha;", "outA = clamp(alpha, 0.0, 1.0);");
     if (type == GL_FRAGMENT_SHADER && gfx_vr_test[0]) {
         if (strstr(gfx_vr_test, "noshadow")) src = replaced(src, "up.w > 0.0 && atten > 0.0", "false");
         if (strstr(gfx_vr_test, "nopoint")) src = replaced(src, "if (lp.w <= 0.0) return", "if (true) return");

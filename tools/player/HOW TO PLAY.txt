@@ -1,0 +1,13 @@
+Tattletail VR for Meta Quest (unofficial fan port). You need your own copy of Tattletail on PC.
+
+1. Unzip everything into one folder.
+2. Drag your Tattletail game folder onto "Convert my game.bat" (or double-click it and pick the folder).
+   It needs Windows, about 3 GB of free space and, the first time, an internet connection: it downloads
+   AssetRipper (a free tool, GPL-3.0, github.com/AssetRipper/AssetRipper) to read the game.
+3. Install tattletail-quest.apk on your headset (developer mode on; SideQuest or "adb install -r").
+4. Plug the headset into the PC, allow file access, and drag the new "Tattletail" folder onto the
+   headset's main storage.
+5. Start the game from Unknown Sources. Allow "all files access" when it asks.
+
+The APK holds no game files. Please do not share the "Tattletail" folder: it is your copy of the game.
+This project is not made by or endorsed by the makers of Tattletail.

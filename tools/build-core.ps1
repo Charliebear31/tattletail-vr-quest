@@ -3,6 +3,8 @@
 param([switch]$Debug)
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\env.ps1"
+# Keep this PC's folder names out of the built game (Rust writes source paths into its panic messages).
+$env:CARGO_ENCODED_RUSTFLAGS = "--remap-path-prefix=$bt=buildtools" + [char]0x1f + "--remap-path-prefix=$BTB=."
 
 $profile = if ($Debug) { 'debug' } else { 'release' }
 Push-Location "$BTB\core"

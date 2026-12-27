@@ -421,9 +421,9 @@ pub fn draw_hands() {
             } else {
                 // Trigger bends the index finger, grip the others; reaching for something points at it.
                 let hover = i == RIGHT && RETICLE.with(|r| r.get()).is_some();
-                [(0.24 + 0.70 * h.trigger) * if hover && h.trigger < 0.3 { 0.25 } else { 1.0 },
-                 (0.32 + 0.64 * h.grip).max(if hover { 0.82 } else { 0.0 }),
-                 (0.22 + 0.78 * h.grip).max(if hover { 0.75 } else { 0.0 })]
+                [(0.14 + 0.80 * h.trigger) * if hover && h.trigger < 0.3 { 0.25 } else { 1.0 },
+                 (0.17 + 0.79 * h.grip).max(if hover { 0.82 } else { 0.0 }),
+                 (0.14 + 0.86 * h.grip).max(if hover { 0.75 } else { 0.0 })]
             };
             let k = (dt * 18.0).min(1.0);
             for j in 0..3 { a.curl[i][j] += (want[j] - a.curl[i][j]) * k; }
