@@ -84,4 +84,4 @@ On first launch the app says where it looks for the files if it cannot find them
 ## Licence
 
 The port's own code is under the [MIT licence](LICENSE). Parts that come from the game or from others are **not**
-covered by it; read [NOTICE.md](NOTICE.md).
+covered by it; read [NOTICE.md](NOTICE.md). Using the project is also subject to the [terms and legal notices](TERMS.md).
