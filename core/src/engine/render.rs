@@ -1744,7 +1744,7 @@ fn draw_camera(cmds: &mut Cmds, fc: &FrameCtx, ci: usize, tgt: Tgt, vp: (u32, u3
     super::guard::since("c:drawmesh+skinned", &mut mark);
     // Transparent skinned meshes join the same back-to-front sort, as in Unity (one transparent queue per camera).
     // PORT: drawing them after every other transparent renderer put BTB2's bosses (skinned) in front of the
-    // Haunted House coffin lid that closes over him (user play test 2026-12-16).
+    // Haunted House coffin lid that closes over him.
     for (c, k, i) in skinned_transparent {
         transparent.push((sort_key(c), (c - cp).length_squared(), Tr::Skinned(k, i)));
     }

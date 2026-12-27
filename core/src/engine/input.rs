@@ -1,5 +1,5 @@
 //! Raw controller state from the host (host/jg_core.h JgInput, same layout). The game's MyInput is ported
-//! on top of this; per the user's rule the Wii U build is always in gamepad mode.
+//! on top of this; the Wii U build is always in gamepad mode.
 
 pub const BTN_A: u32 = 1 << 0;
 pub const BTN_B: u32 = 1 << 1;

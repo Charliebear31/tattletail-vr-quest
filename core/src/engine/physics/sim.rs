@@ -539,7 +539,7 @@ pub(crate) fn unregister_collider(c: &Gc<Collider>) {
     if let Some(mut b) = cm.st.body.take() { b.st.col_gen += 1; }
     // Look the Rigidbody up again when it comes back: sync_colliders only does when the parent changed, so
     // `enabled = false; enabled = true` (ScytheWeaponScript.OnTriggerEnter on what it hits) re-added the collider
-    // as a static one and left the boss's body with none: it fell through the floor (user, 2026-12-16; the boss
+    // as a static one and left the boss's body with none: it fell through the floor (the boss
     // diag logged the free fall twice, both with the Scythe).
     cm.st.attach_parent = usize::MAX;
     cm.st.rel = None;
@@ -568,7 +568,7 @@ pub(crate) fn add_force(rb: &Gc<Rigidbody>, f: Vec3, mode: ForceMode) {
     #[cfg(not(target_arch = "wasm32"))]
     if std::env::var("PROBE_FORCE").is_ok() { println!("      force f{} {} {:?} {:?}", time::frame_count(), rb.base.game_object().name, f, mode); }
     // PORT: PhysX (Unity) rejects a non-finite force ("Rigidbody.AddForce: force is not valid") and keeps going;
-    // passing it on would make Rapier quarantine (disable) the body for good: the BTB1/BTB2 "gun freezes the boss".
+    // passing it on would make Rapier quarantine (disable) the body for good (BTB1/BTB2 bosses).
     if !f.is_finite() { warn_not_finite(rb, "AddForce", f); return; }
     let r = rb.m();
     let i = mode_index(mode);
@@ -875,7 +875,7 @@ fn sync_bodies(p: &mut Phys) {
             b.set_locked_axes(la, true);
             // PORT: the boss's parts (tag "BodyPart" in BTB1 and BTB2) always get CCD. The originals use discrete
             // detection and a small limb flung hard could pass through the 1 m floor box between two 50 Hz steps
-            // (user: "make sure the boss cant fall thru the floor"); CCD only stops tunnelling, it changes no
+            // CCD only stops tunnelling, it changes no
             // contact that discrete detection would have found.
             let ccd = matches!(r.collision_detection_mode, CollisionDetectionMode::Continuous | CollisionDetectionMode::ContinuousDynamic)
                 || (!kin && go.tag == "BodyPart");

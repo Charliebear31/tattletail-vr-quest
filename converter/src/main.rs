@@ -451,7 +451,7 @@ fn main() {
                     }
                 }
                 // Default-Particle comes from the game's own "unity default resources" (--defaults): a soft round
-                // blob. White, it drew the Scythe's slash particles as solid white squares (user, 2026-12-16).
+                // blob. White, it drew the Scythe's slash particles as solid white squares.
                 Plan::BuiltinTexture { name } => match defaults.as_ref().filter(|_| *name == "Default-Particle").and_then(|f| tex::from_unity_defaults(f, name, tex::F_MIPS | tex::F_CLAMP_U | tex::F_CLAMP_V)) {
                     Some(d) => { notes.push(format!("builtin texture {name} from unity default resources")); mk(KIND_TEXTURE, 28, d, false) }
                     None => mk(KIND_TEXTURE, 28, tex::white(tex::F_CLAMP_U | tex::F_CLAMP_V), false),

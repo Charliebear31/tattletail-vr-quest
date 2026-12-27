@@ -831,8 +831,7 @@ fn build(d: &D6, f1: (Vec3, Quat), f2: (Vec3, Quat), m_lin: f32, m_ang: f32) -> 
         // PORT: a SpringJoint (PhysX 2.8 distance joint spring, Unity 4) is solved like the soft limits above: a
         // locked axis whose error closes at the spring's own rate, critically damped. BTB1's finger drag
         // (GHDraggableObject: spring 3000 x mass, damper 0) as a force motor let a dragged weapon trail the finger
-        // by metres and swing past it at 30 m/s when shaken (btb1_probe PROBE_SHAKE, user: "too bouncy ... start
-        // moving crazy"); PhysX 2.8 applies the spring once per 0.02 s step implicitly (w h = 1.1 for that spring),
+        // by metres and swing past it at 30 m/s when shaken (btb1_probe PROBE_SHAKE); PhysX 2.8 applies the spring once per 0.02 s step implicitly (w h = 1.1 for that spring),
         // which holds the weapon on the finger. Only springs that stiff ((w h)^2 >= 1, where one implicit step is
         // overdamped): Joe's limbs (0.34) and the HUD wall dragger (0.13) keep the motor above. PROBE_DRAGMODE=motor
         // keeps the old force spring for all.
@@ -1182,7 +1181,7 @@ pub(crate) fn post_step(p: &mut Phys, dt: f32, broke: &mut dyn FnMut(Gc<GameObje
     for j in breaks { remove_rapier(p, &j); }
 }
 
-/// TEMP DIAG (BTB2 boss "glitching everywhere", 2026-12-11): every 15 steps, log the joints whose two anchor
+/// TEMP DIAG (BTB2 boss joints): every 15 steps, log the joints whose two anchor
 /// points are more than 8 cm apart (a locked joint should keep them together), with both bodies' speeds.
 /// Remove once the boss is fixed.
 pub(crate) fn diag_joint_errors(p: &Phys, step: u64) {

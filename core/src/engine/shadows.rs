@@ -276,7 +276,7 @@ pub fn render(
         // The lamps, nearest first; each keeps its block for as long as it is among them.
         let mut wanted: Vec<&PointLight> = casting.iter().copied().filter(|l| Some(l.id) != moving.map(|m| m.id)).collect();
         wanted.sort_by(|a, b| distance(a).total_cmp(&distance(b)));
-        // Not in the headset: with the lamps casting, rooms the player wants lit go nearly black.
+        // Not in the headset: with the lamps casting, rooms that should be lit go nearly black.
         wanted.truncate(if super::vr::enabled() { 0 } else { LAMPS });
         let ids: Vec<usize> = wanted.iter().map(|l| l.id).collect();
         let mut at = Vec::with_capacity(wanted.len());

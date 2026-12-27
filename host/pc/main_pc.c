@@ -3,7 +3,7 @@
 //             [-boot "mode args"] [-live] [-cursor]
 //   -live: scripted runs also read the real keyboard/mouse/pad (default: script input only; audio is mixed 1/60 s per frame).
 //   -cursor: show the OS mouse cursor over the window (hidden by default, like the Wii U).
-//   -fps60: cap at 60 fps with vsync, like the phones (default: unlocked, user request 2026-12-16; F shows fps).
+//   -fps60: cap at 60 fps with vsync, like the phones (default: unlocked; F shows fps).
 //   Text boxes: interactive runs type into the window when the game asks for the keyboard (title bar shows
 //   the text; Enter = OK, Esc = Cancel); scripted runs answer with "kbd" lines.
 //   root: folder with the converted game data (data/...), normally btb\run.
@@ -569,7 +569,7 @@ int main(int argc, char** argv) {
             if (ax[2] * ax[2] + ax[3] * ax[3] > in.rx * in.rx + in.ry * in.ry) { in.rx = ax[2]; in.ry = -ax[3]; }
             in.lt = SDL_GameControllerGetAxis(pad, SDL_CONTROLLER_AXIS_TRIGGERLEFT) / 32767.0f;
             in.rt = SDL_GameControllerGetAxis(pad, SDL_CONTROLLER_AXIS_TRIGGERRIGHT) / 32767.0f;
-            // PC layout by name (user 2026-12-17: A = touch/confirm, B = back): Xbox A bottom, B right, X left,
+            // PC layout by name (A = touch/confirm, B = back): Xbox A bottom, B right, X left,
             // Y top (SDL maps PlayStation/Switch pads onto the same positions). The Wii U uses its own labels.
             struct { int b; uint32_t j; } bm[] = {
                 { SDL_CONTROLLER_BUTTON_A, JG_BTN_A }, { SDL_CONTROLLER_BUTTON_B, JG_BTN_B },
@@ -677,7 +677,7 @@ int main(int argc, char** argv) {
             last = plat_time_ns();
         }
         // Collection settings (launcher gear): FPS limit and fullscreen. -fps60 forces the phones' 60 fps cap.
-        // PORT: unlocked by default on PC (user request 2026-12-16); fixed-step runs are never capped.
+        // PORT: unlocked by default on PC; fixed-step runs are never capped.
         uint32_t hs = jg_core_host_settings();
         uint32_t limit = cap60 ? 60 : (hs & 0xFFFFu);
         if (hs & (1u << 17)) {
